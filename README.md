@@ -7,32 +7,57 @@
 `LCEDA-Copilot` 旨在打通从**自然语言 / Markdown 硬件需求规格书**到**多页模块化原理图（0 ERC/DRC 警告）**、**多层 PCB 约束布局与自动布线（0 飞线 / 0 间距 DRC 错误）**以及**制造文件（Gerber / BOM / 贴片坐标）一键导出**的端到端工程闭环。
 
 同时支持主流 AI Agent 宿主与全球多模型厂商接入实测：
-- **Google (Gemini)**（Antigravity 原生 MCP + Skill）
-- **OpenAI (ChatGPT / GPT)**（OpenAI Function-Calling / MCP 兼容运行器）
-- **DeepSeek (DeepSeek-V3 / R1)**（OpenAI 兼容 Agent 运行器与 MCP 客户端）
+- **Google (Gemini)**（通过 Antigravity 原生 MCP + 渐进式 Skill 接入）
+- **OpenAI (ChatGPT / GPT)**（通过内置 OpenAI Function-Calling 评测运行器及 Codex / Cursor MCP 接入）
+- **DeepSeek (DeepSeek-V3 / R1)**（通过内置 DeepSeek Agent 运行器及兼容 MCP 客户端接入）
 
 ## 核心架构
 
-- `bridge/`：跨平台嘉立创EDA专业版 `stdio` MCP 协议桥接器与 Node.js CLI 调用器
+- `bridge/` *(已完成)*：跨平台嘉立创EDA专业版 `stdio` MCP 协议桥接器与 Node.js CLI 调用器
   - 自动清洗 Windows Electron 子系统前置非 JSON 输出流；
-  - 将带点号的工具名规范化为符合 OpenAI / DeepSeek / Gemini 严格校验的 `help`、`discover`、`call`；
+  - 将带点号的工具名规范化为符合 OpenAI / DeepSeek / Gemini 严格正则校验的 `help`、`discover`、`call`；
   - 内置 `SessionGuard` 会话护栏：自动拦截对用户已打开窗口（`origin: "user"`）的误关闭操作，并自动统一 Windows 正斜杠工程路径。
-- `skills/` *(Phase 2)*：渐进式 `doc.api` 签名发现机制、双重校验规范与工程数据安全准则。
-- `engine/` *(Phase 3–4)*：确定性几何与图论辅助引擎（原理图防跨脚短路引线、ERC 无损去重与 No-Connect 批处理、4 层板布线层映射校准、局部网格 Dijkstra 避障补线、4 层圆角覆铜与散热地孔阵列）。
-- `adapters/` *(Phase 2 & 6)*：多宿主一键安装脚本及 OpenAI (ChatGPT) / DeepSeek 统一评测驱动器。
-- `benchmarks/` *(Phase 5)*：`L1` → `L2` → `L3` 三级复杂度 100% 原创硬件基准测试集。
+- `skills/lceda-pro/` *(已完成)*：渐进式上下文披露技能体系
+  - `SKILL.md`：四条核心工程铁律与五步端到端硬件交付闭环；
+  - `references/api-discovery.md`：`eda.*` 命名映射规律与 V4.1.140 六大实战避坑清单；
+  - `references/schematic-rules.md`：多页防短路正交引线与原理图 DRC 四类警告（`ONENETNAME` / `INCONPARTATTR` / `SHOWDANDLING` / `CHECKFLOATPIN`）自动清零规范；
+  - `references/pcb-4layer-rules.md`：4 层叠层、JLCPCB 4mil/全层差分规则、接插件 100% 朝外几何校验与缺陷封装替换；
+  - `references/drc-closure-guide.md`：4 层极速布线底层/内层（`L2↔L16`）映射校准、4 层圆角 `GND` 覆铜缝合与局部网格 Dijkstra 避障补线方法论；
+  - `rules/AGENTS.md`：硬件工作区数据安全护栏。
+- `adapters/` *(已完成)*：多宿主一键安装与多模型统一评测引擎
+  - `install-antigravity.js`：一键部署插件、MCP 配置与渐进式 Skill 到 Google Antigravity；
+  - `install-cursor-codex.js`：一键在硬件工程工作区生成 Cursor（`.cursor/mcp.json` + `.mdc`）与 Codex / Claude Code（`.mcp.json` + `AGENTS.md`）配置；
+  - `openai-compatible-agent.js`：零第三方依赖的 **OpenAI (ChatGPT) / DeepSeek** 多轮工具调用 Agent 运行器，自动输出 JSON + Markdown 实测轨迹报告至 `eval-reports/<provider>/`。
+- `engine/` *(Phase 3–4 开发中)*：可复用的嘉立创EDA确定性几何与图论自动化脚本库。
+- `benchmarks/` *(Phase 5 开发中)*：`L1` → `L2` → `L3` 三级复杂度 100% 原创硬件基准测试集。
 
-## 快速自检（Phase 1）
+## 快速上手
 
-1. 确保本机已安装 Node.js (`>= 18`) 与嘉立创EDA专业版（`V4.1.140+`），并已启动桌面客户端。
-2. 运行协议与安全护栏单元测试：
-   ```bash
-   npm test
-   ```
-3. 检查本地嘉立创EDA桥接连通状态：
-   ```bash
-   npm run doctor
-   ```
+### 1. 环境自检与单元测试
+确保本机已安装 Node.js (`>= 18`) 与嘉立创EDA专业版（`V4.1.140+`）：
+```bash
+npm test
+npm run doctor
+```
+
+### 2. 一键安装到 AI 编码宿主
+```bash
+# 部署到 Google Antigravity 插件目录（可加 --dry-run 预览）
+npm run install:antigravity
+
+# 部署到指定硬件工程工作区（适配 Cursor / OpenAI Codex / Claude Code）
+node ./adapters/install-cursor-codex.js --workspace "E:/your-hardware-workspace"
+```
+
+### 3. 使用 OpenAI (ChatGPT) 或 DeepSeek 执行同一任务实测并生成报告
+```bash
+# OpenAI (ChatGPT) 实测（需设置环境变量 OPENAI_API_KEY，可选 OPENAI_MODEL=gpt-4o）
+npm run eval:openai -- --task "session-and-drc-audit" --prompt "列出当前打开的嘉立创EDA工程会话，查询 PCB_Drc.checkDetailed 签名并检查当前 PCB 的实时 DRC 明细"
+
+# DeepSeek 实测（需设置环境变量 DEEPSEEK_API_KEY，可选 DEEPSEEK_MODEL=deepseek-chat）
+npm run eval:deepseek -- --task "session-and-drc-audit" --prompt "列出当前打开的嘉立创EDA工程会话，查询 PCB_Drc.checkDetailed 签名并检查当前 PCB 的实时 DRC 明细"
+```
+每次实测完成后，系统会自动在 `eval-reports/<provider>/` 下生成包含耗时、Token 消耗、`doc.api` 查询次数与工具调用链的可复现 Markdown + JSON 报告。
 
 ## 开源许可
 

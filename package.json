@@ -19,8 +19,12 @@
   },
   "scripts": {
     "start": "node ./bridge/mcp-bridge.js",
-    "test": "node --test ./tests/phase1-smoke.test.js",
-    "doctor": "node -e \"const {LcedaCliRunner}=require('./bridge/cli-runner'); new LcedaCliRunner().doctor().then(r=>console.log(JSON.stringify(r,null,2)));\""
+    "test": "node --test ./tests/*.test.js",
+    "doctor": "node -e \"const {LcedaCliRunner}=require('./bridge/cli-runner'); new LcedaCliRunner().doctor().then(r=>console.log(JSON.stringify(r,null,2)));\"",
+    "install:antigravity": "node ./adapters/install-antigravity.js",
+    "install:workspace": "node ./adapters/install-cursor-codex.js",
+    "eval:openai": "node ./adapters/openai-compatible-agent.js --provider openai",
+    "eval:deepseek": "node ./adapters/openai-compatible-agent.js --provider deepseek"
   },
   "keywords": [
     "jlceda-pro",
