@@ -3,6 +3,14 @@
   "version": "0.1.0",
   "description": "Cross-model AI Agent Skill, MCP Stdio Bridge, and Closed-Loop DRC Automation Engine for JLCEDA Pro (EasyEDA Pro V4.1.140+)",
   "license": "Apache-2.0",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/PM-Mechatronics/lceda-copilot.git"
+  },
+  "homepage": "https://github.com/PM-Mechatronics/lceda-copilot#readme",
+  "bugs": {
+    "url": "https://github.com/PM-Mechatronics/lceda-copilot/issues"
+  },
   "engines": {
     "node": ">=18.0.0"
   },

@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "description": "面向嘉立创EDA专业版 (V4.1.140+) 的跨模型 MCP 桥接服务、AI Agent 技能规范与闭环 ERC/DRC 清零自动化工作流。",
   "logo": "assets/logo.svg",
-  "homepage": "https://prodocs.lceda.cn/cn/api/guide/",
+  "homepage": "https://github.com/PM-Mechatronics/lceda-copilot",
   "suggestedPrompts": [
     "检查当前嘉立创EDA专业版连接状态并列出已打开的工程会话",
     "根据硬件规格书创建模块化原理图并执行严格模式 ERC/DRC 清零",
