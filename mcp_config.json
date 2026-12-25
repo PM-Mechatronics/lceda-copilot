@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "lceda-pro": {
+      "command": "node",
+      "args": ["./bridge/mcp-bridge.js"]
+    }
+  }
+}

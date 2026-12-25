@@ -1,0 +1,27 @@
+{
+  "name": "lceda-copilot",
+  "version": "0.1.0",
+  "description": "Cross-model AI Agent Skill, MCP Stdio Bridge, and Closed-Loop DRC Automation Engine for JLCEDA Pro (EasyEDA Pro V4.1.140+)",
+  "license": "Apache-2.0",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "bin": {
+    "lceda-mcp-bridge": "./bridge/mcp-bridge.js"
+  },
+  "scripts": {
+    "start": "node ./bridge/mcp-bridge.js",
+    "test": "node --test ./tests/phase1-smoke.test.js",
+    "doctor": "node -e \"const {LcedaCliRunner}=require('./bridge/cli-runner'); new LcedaCliRunner().doctor().then(r=>console.log(JSON.stringify(r,null,2)));\""
+  },
+  "keywords": [
+    "jlceda-pro",
+    "lceda-pro",
+    "easyeda-pro",
+    "mcp",
+    "ai-agent",
+    "eda-automation",
+    "pcb-routing",
+    "drc"
+  ]
+}
