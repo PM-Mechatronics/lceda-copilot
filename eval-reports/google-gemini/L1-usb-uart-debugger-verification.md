@@ -14,6 +14,13 @@
 | Edge Connector Orientation | `J1` Type-C opening facing LEFT outward | Verified by pad centroid (`j1SigAvgX = 229 > center 135`) | **PASS** |
 | PCB Ratlines (`getRatlines`) | `0` | **`0`** (100% connected) | **PASS** |
 | PCB Live DRC (`checkDetailed({ includeGroups: false })`) | `0` | **`0`** (`drcViolations: []`) | **PASS** |
+| DFM Manufacturing Export (`dfm-exporter.js` on-disk verify) | Gerber ZIP + BOM + CPL non-empty & parseable | Gerber ZIP `77,361 B` (`PK`), BOM CSV `11` rows (`utf16le`), CPL CSV `19` rows (`utf16le`), BOM/CPL XLSX valid | **PASS** |
+
+## Verified Manufacturing Artifacts (`benchmarks/L1-usb-uart-debugger/outputs/`)
+
+- `L1_USB_UART_DBG_Gerber.zip` (`77,361` bytes, valid PK ZIP archive, JLCPCB MM 4:5 + PTH/NPTH drills)
+- `L1_USB_UART_DBG_BOM.csv` (`1,970` bytes, UTF-16LE TSV, 10 headers, 11 grouped BOM rows) & `L1_USB_UART_DBG_BOM.xlsx` (`7,727` bytes)
+- `L1_USB_UART_DBG_CPL.csv` (`7,970` bytes, UTF-16LE TSV, 18 headers, all 19 placed components) & `L1_USB_UART_DBG_CPL.xlsx` (`8,756` bytes)
 
 ## Live Dogfooding Findings Fed Back to Codebase
 

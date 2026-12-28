@@ -1,0 +1,7 @@
+请使用 lceda-copilot 全套技能规范与 engine/sch、engine/pcb、engine/export 闭环引擎，按 benchmarks/L3-ros2-robot-controller/spec.md 完成旗舰级 4 层双面板「ROS2 自主移动机器人主控板（L3-ROS2-AMR-CTRL，110mm x 80mm）」的端到端工程实现与双 0 DRC 验收：
+
+1. 复用当前会话或新建独立工程（严禁关闭 origin="user" 窗口），按 6 页模块化架构完成 170+ 器件选型放置与正交防短路连线。
+2. 运行 erc-autofix.js 清除全部重复网络标签（ONENETNAME）、同步 STM32F405 多子部件属性（INCONPARTATTR）并对全部有意悬空脚执行 setNoConnect，使原理图严格模式 DRC 返回 strictPassed === true。
+3. 同步至 PCB，创建 110mm x 80mm（R=3mm）4 层板框与对称 M3 安装孔，配置 JLCPCB 4 层 4mil 与 6 组全层差分对规则，使用 edge-orientation-check.js 确保四边所有插头 100% 朝外且无器件重叠。
+4. 运行 autoroute-4layer.js（跳过 GND 极速布线 + 自动执行 V4.1.140 L2<->L16 映射校准），随后运行 pour-and-stitch.js 构建 4 层同心圆角 GND 覆铜与散热/缝合地孔阵列，并使用 grid-dijkstra-patcher.js 补通最后残余飞线，直至未连接飞线与电气/间距/差分对 DRC 全部归零。
+5. 运行 dfm-exporter.js 导出 Gerber / BOM / CPL 并在磁盘核验全部生产文件有效非空。

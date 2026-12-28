@@ -1,0 +1,7 @@
+请严格遵循 lceda-pro 技能规范与四册参考手册，基于 benchmarks/L2-esp32s3-iot-node/spec.md 完成 L2 进阶级 4 层板「ESP32-S3 CAN + IMU 传感节点（L2-ESP32S3-CAN-IMU）」的端到端设计与双 0 DRC 验收：
+
+1. 检查本地嘉立创EDA专业版状态并新建工程（严禁关闭或修改任何 origin="user" 用户窗口）。
+2. 构建 2 页模块化原理图（01_Power_CAN 与 02_MCU_IMU_IO），使用防跨脚短路正交引线规划与 erc-autofix 完成严格模式原理图 DRC 清零（strictPassed === true）。
+3. 同步至 PCB，创建 52mm x 36mm（R=2.5mm）圆角 4 层板框与 4 个 M3 对称安装孔，配置 JLCPCB 4 层 4mil 间距与 USB_90R / CAN_120R 全层差分规则，审计全部板边接插件 100% 朝外。
+4. 跳过 GND 执行 4 层 ULTRA_FAST 自动布线，若触发底层/内层映射错位则自动执行 L2<->L16 校准；完成 4 层同心圆角 GND 覆铜、地孔缝合与局部 Dijkstra 残余飞线补通，直至飞线数与实时 DRC 错误均为 0。
+5. 使用 dfm-exporter 导出 Gerber / BOM / CPL 并在磁盘核验全部文件有效非空。
