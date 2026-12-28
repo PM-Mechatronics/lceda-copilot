@@ -33,8 +33,8 @@ const KNOWN_VENDORS = [
   },
   {
     key: "deepseek",
-    vendorLabel: "DeepSeek (V3 / R1)",
-    integration: "DeepSeek OpenAI-Compatible Runner + MCP Bridge",
+    vendorLabel: "DeepSeek",
+    integration: "DeepSeek Harness (DSH) / OpenAI-Compatible Runner + MCP Bridge",
     runCommand: "npm run eval:deepseek:audit",
   },
 ];
@@ -95,16 +95,24 @@ function collectVerifiedMarkdownReports(dirPath, providerKey) {
       /strictPassed:\s*true/i.test(text) &&
       (/drcTotal:\s*0/i.test(text) || /0\s*违规|0\s*飞线/.test(text));
     const dfmPassed = /allPassed:\s*true/i.test(text) || /Gerber\.zip/i.test(text);
+    const modelMatch = text.match(/-\s+\*\*Model\*\*:\s*`([^`]+)`/i);
+    const durationMatch = text.match(/-\s+\*\*Duration\*\*:\s*`([^`]+)`/i);
+    const resolvedModel = modelMatch
+      ? modelMatch[1].trim()
+      : /Gemini/i.test(text)
+      ? "Gemini (Antigravity Native MCP)"
+      : "Native MCP";
 
     records.push({
       kind: "verified-markdown",
       provider: providerKey,
       vendorLabel:
         KNOWN_VENDORS.find((v) => v.key === providerKey)?.vendorLabel || providerKey,
-      model: /Gemini/i.test(text) ? "Gemini (Antigravity Native MCP)" : "Native MCP",
+      model: resolvedModel,
       taskName: entry.name.replace(/\.md$/i, ""),
       startedAt: "",
       durationMs: null,
+      durationLabel: durationMatch ? durationMatch[1].trim() : null,
       turns: null,
       toolCalls: null,
       apiDocLookups: null,
@@ -203,8 +211,11 @@ function buildSummaryMatrixMarkdown(records, evalReportsDir) {
       const calls = r.toolCalls === null ? "全链路" : String(r.toolCalls);
       const docLookups = r.apiDocLookups === null ? "全量先查" : String(r.apiDocLookups);
       const compliant = r.apiDocFirstCompliant ? "PASS" : "WARN";
-      const tokens = r.totalTokens === null ? "Native IDE" : String(r.totalTokens);
-      const dur = r.durationMs === null ? "Live GUI" : `${(r.durationMs / 1000).toFixed(1)}s`;
+      const tokens = r.totalTokens === null ? "Native Harness" : String(r.totalTokens);
+      const dur = String(
+        r.durationLabel ||
+          (r.durationMs === null ? "Live GUI" : `${(r.durationMs / 1000).toFixed(1)}s`)
+      ).replace(/\|/g, "/");
       lines.push(
         `| ${r.vendorLabel} | \`${r.model}\` | \`${r.taskName}\` | ${turns} | ${calls} | ${docLookups} | ${compliant} | ${tokens} | ${dur} | ${link} |`
       );

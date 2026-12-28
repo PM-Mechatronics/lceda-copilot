@@ -8,13 +8,14 @@
 | :--- | :--- | :---: | :---: | :--- | :--- |
 | **Google (Gemini)** | Antigravity Native MCP + Progressive Skill | **已实测验证** | 1 | L1 端到端双 0 DRC + Gerber/BOM/CPL 落盘通过 | `通过 Antigravity 加载 lceda-pro 插件并在工作区执行 benchmarks/L1-usb-uart-debugger/eval-prompt.txt` |
 | **OpenAI (ChatGPT)** | OpenAI Function-Calling Runner + MCP Bridge | 待配置 API Key 实测 | 0 | 适配层与单测已通过，填入本机 Key 即可生成实测轨迹 | `npm run eval:openai:audit` |
-| **DeepSeek (V3 / R1)** | DeepSeek OpenAI-Compatible Runner + MCP Bridge | 待配置 API Key 实测 | 0 | 适配层与单测已通过，填入本机 Key 即可生成实测轨迹 | `npm run eval:deepseek:audit` |
+| **DeepSeek** | DeepSeek Harness (DSH) / OpenAI-Compatible Runner + MCP Bridge | **已实测验证** | 1 | L1 端到端双 0 DRC + Gerber/BOM/CPL 落盘通过 | `npm run eval:deepseek:audit` |
 
 ## 2. 已归档真实实测明细
 
 | 厂商 | 模型 | 任务名称 | 轮次 | 工具调用 | `doc.api` 查询 | 先查后调合规 | 总 Token | 耗时 | 实测报告 |
 | :--- | :--- | :--- | :-: | :-: | :-: | :-: | :-: | :-: | :--- |
-| Google (Gemini) | `Gemini (Antigravity Native MCP)` | `L1-usb-uart-debugger-verification` | 端到端多步 | 全链路 | 全量先查 | PASS | Native IDE | Live GUI | [查看报告](./google-gemini/L1-usb-uart-debugger-verification.md) |
+| Google (Gemini) | `Gemini (Antigravity Native MCP)` | `L1-usb-uart-debugger-verification` | 端到端多步 | 全链路 | 全量先查 | PASS | Native Harness | Live GUI | [查看报告](./google-gemini/L1-usb-uart-debugger-verification.md) |
+| DeepSeek | `DeepSeek-V4.1-Flash 1214` | `L1-deepseek-harness-verification` | 端到端多步 | 全链路 | 全量先查 | PASS | Native Harness | P1 4m14s / P2 2m59s / P3 16m07s | [查看报告](./deepseek/L1-deepseek-harness-verification.md) |
 
 ## 3. 评委与开发者本地复现指南
 
