@@ -2,7 +2,7 @@
 
 1. 先调用 doctor 与 session.list 检查本地嘉立创EDA专业版状态；若无新建的目标测试工程，先创建新工程或在当前空白会话中操作（严禁关闭 origin="user" 的用户窗口）。
 2. 先阅读参考手册（api-discovery 与 schematic-rules），通过 doc.api 查询真实方法签名，再完成以下 16 颗器件的原理图选型放置与正交防短路连线：
-   - USB Type-C 16P (J1, C2765186)、USBLC6-2SC6 (U1, C7519)、CH340N (U2, C2977777)、AMS1117-3.3 (U3, C6186)、500mA 自恢复保险丝 (F1, C70084)
+   - USB Type-C 16P (J1, C2765186)、USBLC6-2SC6 (U1, C7519)、CH340N (U2, C2977777)、AMS1117-3.3 (U3, C6186)、1.5A 自恢复保险丝 (F1, nSMD150-13.2V, C70084)
    - CC1/CC2 5.1kΩ 下拉电阻 (R1, R2)、1kΩ 限流电阻 (R3, R4, R5)、0603 LED (D1 PWR / D2 TX / D3 RX)
    - 100nF 去耦电容 (C1, C2, C4)、10uF 滤波电容 (C3, C5)、1x6P 2.54mm 调试排针 (J2: 5V_USB / 3V3 / GND / UART_TX / UART_RX / CH340_RTS)
    - J1 的 SBU1 (A8) 与 SBU2 (B8) 必须通过 sch_SourcePin.setNoConnect 标记为 No-Connect。

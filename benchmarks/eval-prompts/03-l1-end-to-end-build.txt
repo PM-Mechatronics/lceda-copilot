@@ -4,7 +4,7 @@
 2. 先阅读参考手册 api-discovery 与 schematic-rules，并通过 API 文档查询所需 eda.* 方法的真实签名。
 3. 原理图设计（严格使用以下已核验立创商城编号，放置前补齐 sysLibUuid）：
    - J1: USB Type-C 16P (C2765186)，SBU1(A8)/SBU2(B8) 必须通过 sch_SourcePin.setNoConnect 标为 No-Connect
-   - U1: USBLC6-2SC6 (C7519)，U2: CH340N (C2977777)，U3: AMS1117-3.3 (C6186)，F1: 500mA 自恢复保险丝 (C70084)
+   - U1: USBLC6-2SC6 (C7519)，U2: CH340N (C2977777)，U3: AMS1117-3.3 (C6186)，F1: 1.5A 自恢复保险丝 (nSMD150-13.2V, C70084)
    - R1/R2: 5.1kΩ 0603 (C23186)，R3/R4/R5: 1kΩ 0603 (C21190)
    - D1 绿 / D2 红 / D3 蓝 0603 LED (C72043 / C2286 / C72041)
    - C1/C2/C4: 100nF 0603 (C14663)，C3/C5: 10uF 0805 (C15850)
