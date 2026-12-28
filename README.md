@@ -1,3 +1,14 @@
+<p align="center">
+  <img src="./assets/logo.svg" alt="LCEDA-Copilot Logo" width="560" />
+</p>
+
+<p align="center">
+  <strong>中文文档</strong> ·
+  <a href="./README_EN.md">English</a> ·
+  <a href="./eval-reports/summary-matrix.md">多模型实测矩阵</a> ·
+  <a href="./docs/demo-video-storyboard.md">3 分钟演示分镜脚本</a>
+</p>
+
 # LCEDA-Copilot
 
 > **面向嘉立创EDA专业版（JLCEDA Pro V4.1.140+）的跨模型 AI Agent 技能包、MCP 协议桥接与闭环 ERC/DRC 清零自动化工作流**
@@ -73,15 +84,26 @@ npm run install:antigravity
 node ./adapters/install-cursor-codex.js --workspace "E:/your-hardware-workspace"
 ```
 
-### 3. 使用 OpenAI (ChatGPT) 或 DeepSeek 执行同一任务实测并生成报告
-```bash
-# OpenAI (ChatGPT) 实测（需设置环境变量 OPENAI_API_KEY，可选 OPENAI_MODEL=gpt-4o）
-npm run eval:openai -- --task "session-and-drc-audit" --prompt "列出当前打开的嘉立创EDA工程会话，查询 PCB_Drc.checkDetailed 签名并检查当前 PCB 的实时 DRC 明细"
+### 3. 使用 OpenAI (ChatGPT) 或 DeepSeek 执行标准实测并自动汇总矩阵
+仓库内置三阶统一跨厂商评测提示词（[`benchmarks/eval-prompts/`](./benchmarks/eval-prompts/)），一条命令即可完成实测并刷新 [`eval-reports/summary-matrix.md`](./eval-reports/summary-matrix.md)：
+```powershell
+# 1) DeepSeek (deepseek-chat / deepseek-reasoner) 实测
+$env:DEEPSEEK_API_KEY = "sk-..."
+npm run eval:deepseek:audit
 
-# DeepSeek 实测（需设置环境变量 DEEPSEEK_API_KEY，可选 DEEPSEEK_MODEL=deepseek-chat）
-npm run eval:deepseek -- --task "session-and-drc-audit" --prompt "列出当前打开的嘉立创EDA工程会话，查询 PCB_Drc.checkDetailed 签名并检查当前 PCB 的实时 DRC 明细"
+# 2) OpenAI (ChatGPT / gpt-4o) 实测
+$env:OPENAI_API_KEY = "sk-..."
+npm run eval:openai:audit
+
+# 3) 自动汇总全厂商实测对比矩阵
+npm run eval:matrix
 ```
-每次实测完成后，系统会自动在 `eval-reports/<provider>/` 下生成包含耗时、Token 消耗、`doc.api` 查询次数与工具调用链的可复现 Markdown + JSON 报告。
+每次实测完成后，系统会自动在 `eval-reports/<provider>/` 下生成包含耗时、Token 消耗、`doc.api` 查询次数、`先查后调` 合规判定与完整工具调用链的 JSON + Markdown 报告。
+
+## 参赛演示与复现材料
+
+- 多模型兼容性汇总矩阵：[eval-reports/summary-matrix.md](./eval-reports/summary-matrix.md)
+- 3 分钟演示视频分镜脚本：[docs/demo-video-storyboard.md](./docs/demo-video-storyboard.md)
 
 ## 开源许可
 
