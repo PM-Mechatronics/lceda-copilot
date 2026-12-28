@@ -28,8 +28,12 @@
   - `install-antigravity.js`：一键部署插件、MCP 配置与渐进式 Skill 到 Google Antigravity；
   - `install-cursor-codex.js`：一键在硬件工程工作区生成 Cursor（`.cursor/mcp.json` + `.mdc`）与 Codex / Claude Code（`.mcp.json` + `AGENTS.md`）配置；
   - `openai-compatible-agent.js`：零第三方依赖的 **OpenAI (ChatGPT) / DeepSeek** 多轮工具调用 Agent 运行器，自动输出 JSON + Markdown 实测轨迹报告至 `eval-reports/<provider>/`。
-- `engine/` *(Phase 3–4 开发中)*：可复用的嘉立创EDA确定性几何与图论自动化脚本库。
-- `benchmarks/` *(Phase 5 开发中)*：`L1` → `L2` → `L3` 三级复杂度 100% 原创硬件基准测试集。
+- `engine/sch/` *(已完成)*：原理图自动化与严格 ERC/DRC 清零引擎
+  - `part-search.js`：立创系统库器件检索排序与 `sysLibUuid` 自动补齐生成器；
+  - `ortho-wirer.js`：严格词边界引脚名匹配（防 `PA1` 误撞 `PA10`）+ 单列排针/IC 法线防跨脚短路正交引线规划器；
+  - `erc-autofix.js`：全图页 `ONENETNAME` 重复标签无损去重、`INCONPARTATTR` 多子部件属性同步、`SHOWDANDLING` 清理与 `CHECKFLOATPIN` 批量 `setNoConnect` 清零闭环。
+- `engine/pcb/` *(Phase 4 开发中)*：4 层 PCB 布局校验、底层映射校准、局部网格 Dijkstra 补线与覆铜缝合引擎。
+- `benchmarks/` *(L1 已完成，L2/L3 Phase 5 开发中)*：`L1-usb-uart-debugger`（100% 原创 Type-C 转 UART 调试小板规格书与多模型一键评测 Prompt）。
 
 ## 快速上手
 
