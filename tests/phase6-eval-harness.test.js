@@ -117,16 +117,22 @@ test("openai-compatible-agent preserves DeepSeek-R1 reasoning_content and audits
 });
 
 test("eval-matrix-generator aggregates real and synthetic multi-vendor reports without fabricating missing vendors", () => {
-  // 1) Verify real repo eval-reports has BOTH Google Gemini and DeepSeek verified live runs
+  // 1) Verify real repo eval-reports has ALL 3 global vendors (Google Gemini, OpenAI Codex, DeepSeek) verified live
   const realRecords = scanEvalReports(path.join(REPO_ROOT, "eval-reports"));
-  assert.ok(realRecords.length >= 2);
+  assert.ok(realRecords.length >= 3);
   assert.ok(realRecords.some((r) => r.provider === "google-gemini"));
+
   const dsRec = realRecords.find((r) => r.provider === "deepseek");
   assert.ok(dsRec, "DeepSeek verified live report must be discovered");
   assert.equal(dsRec.model, "DeepSeek-V4.1-Flash 1214");
   assert.equal(dsRec.dualZeroDrc, true);
 
-  // Verify DeepSeek Stage-2 exported DFM artifacts on disk
+  const openaiRec = realRecords.find((r) => r.provider === "openai");
+  assert.ok(openaiRec, "OpenAI Codex verified live report must be discovered");
+  assert.equal(openaiRec.model, "GPT-6.3 Astra (High)");
+  assert.equal(openaiRec.dualZeroDrc, true);
+
+  // Verify DeepSeek & OpenAI Stage-2 exported DFM artifacts on disk
   const dsDfmDir = path.join(REPO_ROOT, "eval-reports", "deepseek", "l1-dfm-check");
   const dsDfm = verifyExportedDfmFiles({
     gerberZip: path.join(dsDfmDir, "L1_USB_UART_DBG_Gerber.zip"),
@@ -134,6 +140,14 @@ test("eval-matrix-generator aggregates real and synthetic multi-vendor reports w
     cplCsv: path.join(dsDfmDir, "L1_USB_UART_DBG_CPL.csv"),
   });
   assert.equal(dsDfm.allPassed, true);
+
+  const oaiDfmDir = path.join(REPO_ROOT, "eval-reports", "openai", "l1-dfm-check");
+  const oaiDfm = verifyExportedDfmFiles({
+    gerberZip: path.join(oaiDfmDir, "L1_USB_UART_DBG_PCB1_Gerber.zip"),
+    bomCsv: path.join(oaiDfmDir, "L1_USB_UART_DBG_PCB1_BOM.csv"),
+    cplCsv: path.join(oaiDfmDir, "L1_USB_UART_DBG_PCB1_PickAndPlace_mm.csv"),
+  });
+  assert.equal(oaiDfm.allPassed, true);
 
   // 2) Synthetic 3-vendor aggregation in temp directory
   const tmpRoot = fs.mkdtempSync(path.join(os.tmpdir(), "lceda-phase6-matrix-"));

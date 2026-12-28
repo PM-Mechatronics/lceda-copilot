@@ -28,7 +28,7 @@ const KNOWN_VENDORS = [
   {
     key: "openai",
     vendorLabel: "OpenAI (ChatGPT)",
-    integration: "OpenAI Function-Calling Runner + MCP Bridge",
+    integration: "OpenAI Codex / Function-Calling Runner + MCP Bridge",
     runCommand: "npm run eval:openai:audit",
   },
   {
