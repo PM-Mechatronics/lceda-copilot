@@ -38,7 +38,22 @@
   - `autoroute-4layer.js`：`ULTRA_FAST` 跳地布线驱动 + V4.1.140 四层板底层/内层（`L2↔L16`）走线映射缺陷自动检测与一键校准；
   - `grid-dijkstra-patcher.js`：2/4 层 8 方向（含 45° 斜线）桶式局部网格 Dijkstra 避障补线器与共线简化器；
   - `pour-and-stitch.js`：多铜层同心圆角实心 `GND` 覆铜构建 + 无冲突网格缝合/散热过孔与孤立贴片地焊盘螺旋引出引擎。
-- `benchmarks/` *(L1 已完成并实测双 0 DRC，L2/L3 Phase 5 开发中)*：`L1-usb-uart-debugger`（100% 原创 36×20mm Type-C 转 UART 调试小板规格书、评测 Prompt 与 Google Gemini 双 0 DRC 实测报告）。
+- `engine/export/` *(已完成)*：生产文件（DFM）一键导出与落盘自动化校验引擎
+  - `dfm-exporter.js`：前置 `0 DRC / 0 飞线` 门禁校验，调用 `eda.pcb_ManufactureData` 静默导出 **Gerber（`.zip`）+ BOM（`.csv`/`.xlsx`）+ 贴片坐标 CPL（`.csv`/`.xlsx`）**，并内置 UTF-16LE（`FF FE` BOM）制表符解析与 ZIP `PK` 文件头落盘完整性自检。
+- `benchmarks/` *(L1/L2/L3 三阶原创基准已全部就绪，L1 已完成双 0 DRC + DFM 实测)*：100% 原创、零第三方商业 IP 的三阶硬件设计基准测试集
+  - `L1-usb-uart-debugger/`：入门级 2 层板（`36 mm × 20 mm`，CH340N USB-C 转 UART 调试器，含 `0 / 0 DRC` 实测报告与完整落盘 Gerber/BOM/CPL 产物）；
+  - `L2-esp32s3-iot-node/`：中级 4 层高速混合信号板（`52 mm × 36 mm`，ESP32-S3-WROOM-1 + TJA1051T/3 CAN + ICM-42688-P IMU，含 USB 90Ω / CAN 120Ω 差分与天线净空约束）；
+  - `L3-ros2-robot-controller/`：复杂级 4 层 ROS2 移动机器人主控板（`110 mm × 80 mm` 独立原创拓扑，STM32F405RGT6 + 双路高电流同步降压 + 4 路双 H 桥编码器电机驱动 + 双 CAN + 6 路舵机与 4 层 0 DRC/0 飞线闭环指标）。
+
+## 实测交付示例（L1_USB_UART_DBG 端到端闭环）
+
+| 验收维度 | 实测结果 | 产出物 / 证据路径 |
+| :--- | :--- | :--- |
+| 原理图严格 ERC / DRC | **`strictPassed: true`**（0 致命 / 0 错误 / 0 警告） | [L1 实测报告](./eval-reports/google-gemini/L1-usb-uart-debugger-verification.md) |
+| PCB DRC 与飞线清零 | **0 条违规 / 0 条未连飞线**（19 器件 / 15 网络 / 2 层） | [L1 规格书](./benchmarks/L1-usb-uart-debugger/spec.md) |
+| Gerber 制板文件 | `77,361 B`，ZIP `PK` 头校验通过 | [L1_USB_UART_DBG_Gerber.zip](./benchmarks/L1-usb-uart-debugger/outputs/L1_USB_UART_DBG_Gerber.zip) |
+| BOM 物料清单 | `1,970 B`（UTF-16LE TSV，10 列 11 种物料）+ `.xlsx` | [L1_USB_UART_DBG_BOM.csv](./benchmarks/L1-usb-uart-debugger/outputs/L1_USB_UART_DBG_BOM.csv) |
+| SMT 贴片坐标（CPL） | `7,970 B`（UTF-16LE TSV，18 列 19 颗器件）+ `.xlsx` | [L1_USB_UART_DBG_CPL.csv](./benchmarks/L1-usb-uart-debugger/outputs/L1_USB_UART_DBG_CPL.csv) |
 
 ## 快速上手
 
