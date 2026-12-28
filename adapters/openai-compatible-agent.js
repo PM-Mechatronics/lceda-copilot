@@ -248,7 +248,8 @@ function formatMarkdownReport(telemetry) {
     `- **Timestamp**: \`${telemetry.startedAt}\``,
     `- **Duration**: \`${telemetry.durationMs} ms\``,
     `- **Turns**: \`${telemetry.turns}\``,
-    `- **Total Tool Calls**: \`${telemetry.toolCalls.length}\` (\`doc.api\` lookups: \`${telemetry.apiDocLookups}\`, reference reads: \`${telemetry.referenceReads}\`)`,
+    `- **Total Tool Calls**: \`${telemetry.toolCalls.length}\` (\`doc.api\` lookups: \`${telemetry.apiDocLookups}\`, reference reads: \`${telemetry.referenceReads}\`, success rate: \`${Math.round((telemetry.toolSuccessRate ?? 1) * 100)}%\`)`,
+    `- **API-Doc-Before-Invoke Compliant**: \`${telemetry.apiDocFirstCompliant !== false}\``,
     `- **Token Usage**: prompt \`${telemetry.usage.promptTokens}\` / completion \`${telemetry.usage.completionTokens}\` / total \`${telemetry.usage.totalTokens}\``,
     "",
     "## Prompt",
@@ -314,7 +315,18 @@ async function runAgentTask(options) {
       throw new Error("Invalid chat completion response: missing choices[0].message");
     }
 
-    messages.push(msg);
+    // Preserve reasoning_content (DeepSeek-R1 / deepseek-reasoner compatibility)
+    const assistantMsg = {
+      role: msg.role || "assistant",
+      content: msg.content ?? null,
+    };
+    if (Array.isArray(msg.tool_calls) && msg.tool_calls.length > 0) {
+      assistantMsg.tool_calls = msg.tool_calls;
+    }
+    if (typeof msg.reasoning_content === "string") {
+      assistantMsg.reasoning_content = msg.reasoning_content;
+    }
+    messages.push(assistantMsg);
 
     if (!Array.isArray(msg.tool_calls) || msg.tool_calls.length === 0) {
       finalResponse = msg.content || "";
@@ -355,6 +367,14 @@ async function runAgentTask(options) {
     }
   }
 
+  const firstApiDocIdx = toolCalls.findIndex((t) => t.name === "lceda_query_api_doc");
+  const firstInvokeIdx = toolCalls.findIndex((t) => t.name === "lceda_invoke_js");
+  const apiDocFirstCompliant =
+    firstInvokeIdx === -1 ? true : firstApiDocIdx !== -1 && firstApiDocIdx < firstInvokeIdx;
+  const okCalls = toolCalls.filter((t) => t.ok).length;
+  const toolSuccessRate =
+    toolCalls.length === 0 ? 1 : Number((okCalls / toolCalls.length).toFixed(4));
+
   const telemetry = {
     provider: config.provider,
     vendorLabel: config.vendorLabel,
@@ -366,6 +386,8 @@ async function runAgentTask(options) {
     turns,
     apiDocLookups: toolCalls.filter((t) => t.name === "lceda_query_api_doc").length,
     referenceReads: toolCalls.filter((t) => t.name === "lceda_read_reference").length,
+    apiDocFirstCompliant,
+    toolSuccessRate,
     usage,
     toolCalls,
     finalResponse,
@@ -412,10 +434,12 @@ if (require.main === module) {
   const provider = getArg("--provider", "openai");
   const model = getArg("--model", undefined);
   const taskName = getArg("--task", "benchmark-eval");
+  const maxTurnsRaw = getArg("--max-turns", "20");
+  const maxTurns = Math.max(1, Number.parseInt(maxTurnsRaw, 10) || 20);
   const promptFile = getArg("--prompt-file", undefined);
   const prompt = promptFile ? fs.readFileSync(path.resolve(promptFile), "utf8") : getArg("--prompt", "");
 
-  runAgentTask({ provider, model, taskName, prompt })
+  runAgentTask({ provider, model, taskName, prompt, maxTurns })
     .then(({ telemetry, reportPaths }) => {
       console.log(
         JSON.stringify(

@@ -24,7 +24,10 @@
     "install:antigravity": "node ./adapters/install-antigravity.js",
     "install:workspace": "node ./adapters/install-cursor-codex.js",
     "eval:openai": "node ./adapters/openai-compatible-agent.js --provider openai",
-    "eval:deepseek": "node ./adapters/openai-compatible-agent.js --provider deepseek"
+    "eval:deepseek": "node ./adapters/openai-compatible-agent.js --provider deepseek",
+    "eval:openai:audit": "node ./adapters/openai-compatible-agent.js --provider openai --task l1-dual-drc-audit --prompt-file ./benchmarks/eval-prompts/01-dual-drc-audit.txt",
+    "eval:deepseek:audit": "node ./adapters/openai-compatible-agent.js --provider deepseek --task l1-dual-drc-audit --prompt-file ./benchmarks/eval-prompts/01-dual-drc-audit.txt",
+    "eval:matrix": "node ./adapters/eval-matrix-generator.js"
   },
   "keywords": [
     "jlceda-pro",

@@ -1,0 +1,7 @@
+请严格遵守 LCEDA-Copilot 工程规范，对本机正在运行的嘉立创EDA专业版中的测试工程「L1_USB_UART_DBG」执行一次完整、只读的工程质量审计，并输出结构化中文报告：
+
+1. 环境与会话安全检查：先调用 doctor 与 session 列表确认本地连接状态，列出所有活跃会话的 sessionId、origin 与 title。严禁关闭或修改 origin="user" 的用户工程窗口，仅选择 title 为 L1_USB_UART_DBG 的会话进行后续操作。
+2. 渐进式规范与 API 自检：先阅读参考手册 api-discovery 与 drc-closure-guide；在编写任何脚本前，必须先通过 API 文档工具查询 SCH_Drc.check、PCB_Drc.checkDetailed、PCB_Document.getRatlines 的真实方法签名。
+3. 原理图严格模式审计：切换到该工程的原理图页，执行严格模式检查 eda.sch_Drc.check(true, false, false)，并统计器件总数与网络列表。
+4. PCB 实时 DRC 与布线审计：切换到该工程的 PCB 页，执行 eda.pcb_Drc.checkDetailed({ includeGroups: false }) 与 eda.pcb_Document.getRatlines(1, 200)，统计走线总数、过孔数、覆铜区数、未连飞线数与各类型 DRC 违规数。
+5. 最终输出一份包含「会话安全核验结果、原理图 DRC 结果、PCB DRC/飞线明细、可投产判定结论」的 Markdown 审计报告。

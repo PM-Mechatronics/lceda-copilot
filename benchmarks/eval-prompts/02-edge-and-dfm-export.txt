@@ -1,0 +1,7 @@
+请使用 LCEDA-Copilot 技能工作流，针对本地嘉立创EDA专业版中已打开的「L1_USB_UART_DBG」会话，完成「板边接口几何朝向审计 + 生产文件门禁导出」闭环任务：
+
+1. 先列出活跃会话并锁定 L1_USB_UART_DBG（严禁触碰 origin="user" 的会话）；阅读参考手册 pcb-4layer-rules。
+2. 先通过 API 文档工具查询 PCB_PrimitiveComponent、PCB_PrimitivePad、PCB_ManufactureData、SYS_FileSystem 的真实方法签名（禁止盲猜方法名）。
+3. 编写脚本获取 PCB 上所有板框边界与 J1（USB Type-C）、J2（6P 排针）的器件中心坐标和信号焊盘重心坐标，按几何判定规则验证 J1 是否 100% 朝向板外左侧，不存在向内反装。
+4. 执行 PCB DRC 与飞线门禁校验：只有当 violations === 0 且 ratlines === 0 时，才调用 eda.pcb_ManufactureData 的 Gerber、BOM(csv)、PickAndPlace(csv, mm) 接口，并通过 eda.sys_FileSystem.saveFileToFileSystem 将文件保存到目录 E:/0(E)LCEDA-Pro/lceda-copilot/eval-reports/dfm-verification-out/（使用正斜杠路径）。
+5. 汇报：J1/J2 朝向几何判定数据、DRC 门禁结果、以及每个导出文件的文件名与字节大小。

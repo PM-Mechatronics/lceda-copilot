@@ -1,0 +1,14 @@
+请严格按照 LCEDA-Copilot 技能规范与参考手册，从零新建并完成原创 L1 基准工程「L1_CROSS_MODEL_DBG」（USB Type-C 转 UART 调试小板）的端到端设计与双 0 DRC 验收：
+
+1. 先执行 doctor 与 session 列表检查；严禁关闭或修改任何已打开的 origin="user" 窗口。请创建新工程 L1_CROSS_MODEL_DBG 并在新会话中作业。
+2. 先阅读参考手册 api-discovery 与 schematic-rules，并通过 API 文档查询所需 eda.* 方法的真实签名。
+3. 原理图设计（严格使用以下已核验立创商城编号，放置前补齐 sysLibUuid）：
+   - J1: USB Type-C 16P (C2765186)，SBU1(A8)/SBU2(B8) 必须通过 sch_SourcePin.setNoConnect 标为 No-Connect
+   - U1: USBLC6-2SC6 (C7519)，U2: CH340N (C2977777)，U3: AMS1117-3.3 (C6186)，F1: 500mA 自恢复保险丝 (C70084)
+   - R1/R2: 5.1kΩ 0603 (C23186)，R3/R4/R5: 1kΩ 0603 (C21190)
+   - D1 绿 / D2 红 / D3 蓝 0603 LED (C72043 / C2286 / C72041)
+   - C1/C2/C4: 100nF 0603 (C14663)，C3/C5: 10uF 0805 (C15850)
+   - J2: 1x6P 2.54mm 调试排针 (C492405，引脚依次连接 5V_USB / 3V3 / GND / UART_TX / UART_RX / CH340_RTS)
+   连线必须遵守正交防跨脚短路规范，执行 eda.sch_Drc.check(true, false, false) 直至返回 true（0 错误 0 警告）后保存。
+4. 导入 PCB（注意传 force=true），绘制 36mm × 20mm、R=2mm 圆角板框；J1 靠左侧板边且接口 100% 朝外，J2 靠右侧；配置 90Ω USB 差分对与电源加粗规则，完成 2 层自动布线、双面 GND 覆铜与无冲突地孔缝合。
+5. 循环执行 eda.pcb_Drc.checkDetailed({ includeGroups: false }) 与 getRatlines，修复所有残余飞线与间距违规直至双 0，保存工程并汇报最终器件数、网络数、ERC/DRC 与飞线结果。
