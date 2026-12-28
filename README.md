@@ -32,8 +32,13 @@
   - `part-search.js`：立创系统库器件检索排序与 `sysLibUuid` 自动补齐生成器；
   - `ortho-wirer.js`：严格词边界引脚名匹配（防 `PA1` 误撞 `PA10`）+ 单列排针/IC 法线防跨脚短路正交引线规划器；
   - `erc-autofix.js`：全图页 `ONENETNAME` 重复标签无损去重、`INCONPARTATTR` 多子部件属性同步、`SHOWDANDLING` 清理与 `CHECKFLOATPIN` 批量 `setNoConnect` 清零闭环。
-- `engine/pcb/` *(Phase 4 开发中)*：4 层 PCB 布局校验、底层映射校准、局部网格 Dijkstra 补线与覆铜缝合引擎。
-- `benchmarks/` *(L1 已完成，L2/L3 Phase 5 开发中)*：`L1-usb-uart-debugger`（100% 原创 Type-C 转 UART 调试小板规格书与多模型一键评测 Prompt）。
+- `engine/pcb/` *(已完成)*：多层 PCB 布局校验、自动布线校准与 DRC 闭环清零引擎
+  - `outline-and-stackup.js`：左上角 `+Y` 向上同心圆角多边形生成器、JLCPCB 2/4 层 4mil/5mil 与全层差分表规则注入器；
+  - `edge-orientation-check.js`：基于焊盘重心的板边接插件 100% 朝外几何审计与自动 180° 纠偏器；
+  - `autoroute-4layer.js`：`ULTRA_FAST` 跳地布线驱动 + V4.1.140 四层板底层/内层（`L2↔L16`）走线映射缺陷自动检测与一键校准；
+  - `grid-dijkstra-patcher.js`：2/4 层 8 方向（含 45° 斜线）桶式局部网格 Dijkstra 避障补线器与共线简化器；
+  - `pour-and-stitch.js`：多铜层同心圆角实心 `GND` 覆铜构建 + 无冲突网格缝合/散热过孔与孤立贴片地焊盘螺旋引出引擎。
+- `benchmarks/` *(L1 已完成并实测双 0 DRC，L2/L3 Phase 5 开发中)*：`L1-usb-uart-debugger`（100% 原创 36×20mm Type-C 转 UART 调试小板规格书、评测 Prompt 与 Google Gemini 双 0 DRC 实测报告）。
 
 ## 快速上手
 
