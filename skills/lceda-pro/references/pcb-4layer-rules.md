@@ -27,3 +27,10 @@
 启动自动布线前，先运行一次 `eda.pcb_Drc.checkDetailed({ includeGroups: false })`，过滤所有 `errorType !== 'No Connection'` 的违规项：
 1. **`Other Spacing: Device ↔ Device`**：微调相邻器件间距（如排针列距微增 `2~4 mil`、滤波电容旋转 `90°`），直至器件重叠为 `0`。
 2. **库封装内嵌未赋网散热过孔报错（`SMD Pad ↔ Via`）**：部分系统库封装（如某些 `SOIC-8-EP`）在散热焊盘内预置了无网络的独立 Via，不仅产生永久 DRC 报错，还会在全 4 层阻挡自动布线器！应在布线前用无缺陷同规格标准 `ESOP-8` 封装（`libraryType: "4"`）原位替换并完整恢复焊盘网络与 `uniqueId`。
+
+## 5. 器件行列对齐与丝印位号防重叠整理（投产前必做）
+- **器件对齐规范**：同功能组的贴片阻容、LED 阵列与电源滤波电容必须沿统一水平/垂直基准线对齐并保持均匀间距（例如电源滤波电容共 `Y` 线、底部阻容/LED 阵列共 `Y` 线），禁止参差错位。
+- **丝印整理规范**：布线与覆铜完成后，必须使用 `eda.pcb_PrimitiveAttribute.modify`（推荐复用 `engine/pcb/silkscreen-organizer.js`）整理全部器件位号丝印（`Key === "Designator"`）：
+  1. **100% 位于板框以内**（距板边留足 `>= 25 mil` 边距，严禁丝印飞出板外）；
+  2. **紧邻对应器件旁**，严禁压在焊盘、器件本体或安装孔上，相邻位号间互不重叠；
+  3. 统一字号、线宽与可读方向（紧凑板推荐 `fontSize = 30 mil`, `lineWidth = 5 mil`, `rotation = 0°` 水平、`alignMode = 5` 居中）。

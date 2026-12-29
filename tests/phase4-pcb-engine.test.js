@@ -27,6 +27,15 @@ const {
   planSafeStitchingVias,
   buildPourAndStitchCode,
 } = require("../engine/pcb/pour-and-stitch");
+const {
+  auditSilkscreens,
+  planCleanSilkscreens,
+  buildApplySilkscreenCode,
+} = require("../engine/pcb/silkscreen-organizer");
+const {
+  planModuleFrames,
+  buildModuleFramerCode,
+} = require("../engine/sch/module-framer");
 
 test("outline-and-stackup builds top-left Y-up concentric rect polygons and patches 4-layer DRC tables", () => {
   assert.equal(mmToMil(36), 1417.32);
@@ -203,4 +212,63 @@ test("pour-and-stitch rejects candidates colliding with foreign tracks or throug
   });
   assert.match(code, /GND_INNER1/);
   assert.match(code, /rebuildCopperRegion/);
+});
+
+test("module-framer computes schematic dashed module boxes and title coordinates cleanly", () => {
+  const frames = planModuleFrames([
+    {
+      title: "1. USB Type-C 输入接口",
+      color: "#2B6CB0",
+      components: [{ x: 180, y: 500 }],
+    },
+    {
+      title: "2. 电源稳压模块",
+      color: "#C53030",
+      components: [{ x: 350, y: 650 }, { x: 880, y: 650 }],
+    },
+  ]);
+
+  assert.equal(frames.length, 2);
+  assert.equal(frames[0].topLeftX, 115);
+  assert.equal(frames[0].topLeftY, 595);
+  assert.ok(frames[1].width > 600);
+  const code = buildModuleFramerCode(frames);
+  assert.match(code, /sch_PrimitiveRectangle\.create/);
+  assert.match(code, /sch_PrimitiveText\.create/);
+  assert.match(code, /sch_Drc\.check\(true, false, false\)/);
+});
+
+test("silkscreen-organizer detects out-of-board / overlapping labels and places clean horizontal in-board labels", () => {
+  const boardBox = { minX: 0, maxX: 1417, minY: 0, maxY: 787 };
+  const comps = [
+    { designator: "U3", bbox: { minX: 652, maxX: 981, minY: 533, maxY: 757 } },
+    { designator: "R1", bbox: { minX: 334, maxX: 366, minY: 68, maxY: 162 } },
+    { designator: "R2", bbox: { minX: 419, maxX: 451, minY: 68, maxY: 162 } },
+  ];
+
+  // Old buggy silkscreens: U3 outside top edge (y=784), R1 overlapping its own pads (y=115)
+  const badAudit = auditSilkscreens(
+    [
+      { designator: "U3", x: 700, y: 784, fontSize: 45 },
+      { designator: "R1", x: 350, y: 115, fontSize: 45 },
+    ],
+    comps.map((c) => ({ label: c.designator, ...c.bbox })),
+    boardBox
+  );
+  assert.equal(badAudit.issueCount, 2);
+  assert.ok(badAudit.issues[0].reasons.includes("outside_board_margin"));
+  assert.ok(badAudit.issues[1].reasons.some((r) => r.startsWith("overlaps_")));
+
+  // Planned clean silkscreens: ALL 3 must be clean, horizontal, inside board, zero overlap!
+  const planned = planCleanSilkscreens(comps, [], boardBox, { fontSizeMil: 30, lineWidthMil: 5 });
+  assert.equal(planned.cleanCount, 3);
+  const reAudit = auditSilkscreens(
+    planned.placements,
+    comps.map((c) => ({ label: c.designator, ...c.bbox })),
+    boardBox
+  );
+  assert.equal(reAudit.issueCount, 0);
+
+  const applyCode = buildApplySilkscreenCode(planned.placements);
+  assert.match(applyCode, /pcb_PrimitiveAttribute\.modify/);
 });
