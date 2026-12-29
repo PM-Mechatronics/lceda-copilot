@@ -44,6 +44,58 @@ function planModuleFrames(groups) {
 }
 
 /**
+ * Computes a razor-aligned "tiled field" (田地式) multi-row grid of module frames:
+ * every row shares identical top/bottom Y bounds, identical outer left/right X edges,
+ * and uniform horizontal & vertical gutters (`gutter`, default 15 units).
+ *
+ * @param {Array<{height: number, cells: Array<{title: string, weight?: number, color?: string, notes?: string[]}>}>} rows
+ * @param {{leftX?: number, rightX?: number, topY?: number, gutter?: number, defaultColor?: string}} options
+ */
+function planTiledGridFrames(rows, options = {}) {
+  const leftX = options.leftX ?? 70;
+  const rightX = options.rightX ?? 1100;
+  const gutter = options.gutter ?? 15;
+  const defaultColor = options.defaultColor || "#3B6EA5";
+  const totalWidth = rightX - leftX;
+
+  let curTopY = options.topY ?? 765;
+  const frames = [];
+
+  for (const row of rows || []) {
+    const cells = row.cells || [];
+    if (cells.length === 0) continue;
+    const h = row.height || 170;
+    const usableW = totalWidth - gutter * (cells.length - 1);
+    const totalWeight = cells.reduce((sum, c) => sum + (c.weight || 1), 0);
+
+    let curX = leftX;
+    cells.forEach((cell, idx) => {
+      const isLast = idx === cells.length - 1;
+      const w = isLast
+        ? rightX - curX
+        : Math.round((usableW * (cell.weight || 1)) / totalWeight);
+
+      frames.push({
+        title: cell.title,
+        color: cell.color || defaultColor,
+        topLeftX: curX,
+        topLeftY: curTopY,
+        width: w,
+        height: h,
+        titleX: curX + 10,
+        titleY: curTopY - 8,
+        notes: cell.notes || [],
+      });
+      curX += w + gutter;
+    });
+
+    curTopY -= h + gutter;
+  }
+
+  return frames;
+}
+
+/**
  * Generates an idempotent JLCEDA Pro `invoke` script that draws dashed module frames
  * (`SCH_PrimitiveRectangle`) and bold headers (`SCH_PrimitiveText`) on the active schematic page.
  */
@@ -115,5 +167,6 @@ return { rectCount, textCount, strictDrc };
 
 module.exports = {
   planModuleFrames,
+  planTiledGridFrames,
   buildModuleFramerCode,
 };

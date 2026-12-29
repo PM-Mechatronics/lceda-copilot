@@ -39,6 +39,6 @@
   ```
   全部写完后调用 `await eda.sch_Document.waitForAllDocsConsistent({ timeoutMs: 60000 })` 并逐页 `eda.sch_Document.save()`。
 
-## 4. 模块分区方框与文字标注规范
-- 原理图完成连线与严格 ERC 清零后，必须为每个功能模块绘制虚线方框（`SCH_PrimitiveRectangle`，`lineType: 1, fillColor: "none"`）并在框内左上角使用 `SCH_PrimitiveText`（加粗、`alignMode: 1`）标注中文/英文模块说明（推荐复用 `engine/sch/module-framer.js`）。
+## 4. 模块分区方框与文字标注规范（“田地式”网格对齐）
+- 原理图完成连线与严格 ERC 清零后，必须按**“田地式”行列齐平网格**（各行统一外左右边界、同行统一顶底 `Y` 坐标、框间统一等距通道，推荐调用 `engine/sch/module-framer.js` 的 `planTiledGridFrames`）绘制虚线方框（`SCH_PrimitiveRectangle`，`lineType: 1, fillColor: "none"`），并在框内左上角使用 `SCH_PrimitiveText`（加粗、`alignMode: 1`）标注中文/英文模块说明，严禁方框参差错位。
 - 添加完方框与标注后须再执行一次 `eda.sch_Drc.check(true, false, false)` 确保仍为 `true` 并保存图页。

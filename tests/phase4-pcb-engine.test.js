@@ -34,6 +34,7 @@ const {
 } = require("../engine/pcb/silkscreen-organizer");
 const {
   planModuleFrames,
+  planTiledGridFrames,
   buildModuleFramerCode,
 } = require("../engine/sch/module-framer");
 
@@ -232,6 +233,22 @@ test("module-framer computes schematic dashed module boxes and title coordinates
   assert.equal(frames[0].topLeftX, 115);
   assert.equal(frames[0].topLeftY, 595);
   assert.ok(frames[1].width > 600);
+
+  // Verify tiled "field-grid" alignment: identical left/right outer edges & uniform 15-unit gutters
+  const tiled = planTiledGridFrames(
+    [
+      { height: 160, cells: [{ title: "0. Spec", weight: 1 }, { title: "1. Power", weight: 3 }] },
+      { height: 200, cells: [{ title: "2. USB", weight: 1 }, { title: "3. ESD", weight: 1 }, { title: "4. Bridge", weight: 2 }] },
+    ],
+    { leftX: 70, rightX: 1100, topY: 765, gutter: 15 }
+  );
+  assert.equal(tiled.length, 5);
+  assert.equal(tiled[0].topLeftX, 70);
+  assert.equal(tiled[1].topLeftX + tiled[1].width, 1100);
+  assert.equal(tiled[2].topLeftX, 70);
+  assert.equal(tiled[4].topLeftX + tiled[4].width, 1100);
+  assert.equal(tiled[0].topLeftY - tiled[0].height - tiled[2].topLeftY, 15);
+
   const code = buildModuleFramerCode(frames);
   assert.match(code, /sch_PrimitiveRectangle\.create/);
   assert.match(code, /sch_PrimitiveText\.create/);
