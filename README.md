@@ -120,3 +120,5 @@ npm run eval:matrix
 ## 开源许可
 
 本项目基于 [Apache-2.0 License](./LICENSE) 开源。
+
+**参赛话题**：#嘉立创EDA AI生态热身赛
