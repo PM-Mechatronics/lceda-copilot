@@ -33,3 +33,9 @@ Independently audited via read-only `lceda-pro invoke` against the live JLCEDA P
 | Routing, Vias & Dual-Layer GND Pours | 2-layer routed + copper pour + stitching vias | 178 tracks, 29 vias, 2 copper pours (`Top` + `Bottom` GND) | **PASS** |
 | PCB Ratlines (`eda.pcb_Document.getRatlines(1, 200)`) | `0` | **`0`** (`ratlinesTotal: 0`) | **PASS** |
 | PCB Live DRC (`eda.pcb_Drc.checkDetailed({ includeGroups: false })`) | `0` | **`0`** (`drcTotal: 0`, `drcByType: {}`) | **PASS** |
+
+## 4. Live Visual Evidence (`JLCEDA Pro V4.1.140`)
+
+| Schematic (`0 Error / 0 Warning`) | 2D PCB (`126 Checks · 0 DRC`) | 3D PCB Render |
+| :---: | :---: | :---: |
+| ![DeepSeek Schematic 0 DRC](../../assets/demo-screenshots/deepseek-l1-sch-0drc.jpg) | ![DeepSeek PCB 0 DRC](../../assets/demo-screenshots/deepseek-l1-pcb-0drc.jpg) | ![DeepSeek 3D Render](../../assets/demo-screenshots/deepseek-l1-3d.jpg) |

@@ -27,3 +27,9 @@
 1. Verified LCSC part `C492401` is 2-pin (`PZ254V-11-02P`); corrected `benchmarks/L1-usb-uart-debugger/spec.md` to verified 6-pin header `C492405` (`PZ254V-11-06P`, `HDR-TH_6P-P2.54-V-M`).
 2. Verified `eda.pcb_Document.importChanges(undefined, true)` (`force: true`) is required for non-interactive headless/automated schematic-to-PCB synchronization.
 3. Confirmed 2-layer 8-direction local Dijkstra grid patcher cleanly resolves `VBUS_RAW` / `USB_CC2` high-density Type-C escape without violating `J1` mounting slot clearances, achieving literal **0 / 0** total PCB DRC errors.
+
+## Live Visual Evidence (`JLCEDA Pro V4.1.140`)
+
+| Schematic (`0 Error / 0 Warning`) | 2D PCB (`126 Checks · 0 DRC`) | 3D PCB Render |
+| :---: | :---: | :---: |
+| ![Gemini Schematic 0 DRC](../../assets/demo-screenshots/google-gemini-l1-sch-0drc.jpg) | ![Gemini PCB 0 DRC](../../assets/demo-screenshots/google-gemini-l1-pcb-0drc.jpg) | ![Gemini 3D Render](../../assets/demo-screenshots/google-gemini-l1-3d.jpg) |

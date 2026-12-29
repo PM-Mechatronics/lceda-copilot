@@ -49,6 +49,16 @@ Designed for cross-host and cross-vendor compatibility out of the box:
 | BOM Table | `1,970 B` (UTF-16LE TSV, 10 cols × 11 rows) + `.xlsx` | [`L1_USB_UART_DBG_BOM.csv`](./benchmarks/L1-usb-uart-debugger/outputs/L1_USB_UART_DBG_BOM.csv) |
 | Pick-and-Place CPL | `7,970 B` (UTF-16LE TSV, 18 cols × 19 parts) + `.xlsx` | [`L1_USB_UART_DBG_CPL.csv`](./benchmarks/L1-usb-uart-debugger/outputs/L1_USB_UART_DBG_CPL.csv) |
 
+### Cross-Vendor Visual Showcase (Google Gemini · OpenAI Codex · DeepSeek — All Dual 0-DRC)
+
+> All 9 live captures below were produced directly inside JLCEDA Pro `V4.1.140` on the 100% original `36 mm × 20 mm` L1 benchmark. Every vendor independently achieved **Schematic 0 Fatal / 0 Error / 0 Warning**, **PCB 126-rule 0 DRC / 0 Ratlines**, and **100% outward-facing USB-C**:
+
+| Vendor / Board | Schematic (`0 Error / 0 Warning`) | 2D PCB (`126 Checks · 0 DRC`) | 3D Render |
+| :--- | :---: | :---: | :---: |
+| **Google (Gemini)**<br/>`L1_USB_UART_DBG`<br/>[Report](./eval-reports/google-gemini/L1-usb-uart-debugger-verification.md) | ![Gemini Schematic 0 DRC](./assets/demo-screenshots/google-gemini-l1-sch-0drc.jpg) | ![Gemini PCB 0 DRC](./assets/demo-screenshots/google-gemini-l1-pcb-0drc.jpg) | ![Gemini 3D](./assets/demo-screenshots/google-gemini-l1-3d.jpg) |
+| **OpenAI (Codex)**<br/>`GPT-6.3 Astra (High)`<br/>`L1_CROSS_MODEL_DBG`<br/>[Report](./eval-reports/openai/L1-codex-verification.md) | ![OpenAI Codex Schematic 0 DRC](./assets/demo-screenshots/openai-codex-l1-sch-0drc.jpg) | ![OpenAI Codex PCB 0 DRC](./assets/demo-screenshots/openai-codex-l1-pcb-0drc.jpg) | ![OpenAI Codex 3D](./assets/demo-screenshots/openai-codex-l1-3d.jpg) |
+| **DeepSeek (DSH)**<br/>`DeepSeek-V4.1-Flash 1214`<br/>`L1_DEEPSEEK_DBG`<br/>[Report](./eval-reports/deepseek/L1-deepseek-harness-verification.md) | ![DeepSeek Schematic 0 DRC](./assets/demo-screenshots/deepseek-l1-sch-0drc.jpg) | ![DeepSeek PCB 0 DRC](./assets/demo-screenshots/deepseek-l1-pcb-0drc.jpg) | ![DeepSeek 3D](./assets/demo-screenshots/deepseek-l1-3d.jpg) |
+
 ## Quick Start
 
 ```bash

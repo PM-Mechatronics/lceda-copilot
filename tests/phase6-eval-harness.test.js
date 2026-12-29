@@ -207,4 +207,26 @@ test("Phase 6 delivery package (eval prompts, bilingual README, logo SVG, storyb
       );
     }
   }
+
+  // Verify all 9 cross-vendor live demo screenshots exist and are valid JPEGs (FF D8)
+  const expectedScreenshots = [
+    "google-gemini-l1-sch-0drc.jpg",
+    "google-gemini-l1-pcb-0drc.jpg",
+    "google-gemini-l1-3d.jpg",
+    "openai-codex-l1-sch-0drc.jpg",
+    "openai-codex-l1-pcb-0drc.jpg",
+    "openai-codex-l1-3d.jpg",
+    "deepseek-l1-sch-0drc.jpg",
+    "deepseek-l1-pcb-0drc.jpg",
+    "deepseek-l1-3d.jpg",
+  ];
+
+  for (const name of expectedScreenshots) {
+    const abs = path.join(REPO_ROOT, "assets", "demo-screenshots", name);
+    assert.equal(fs.existsSync(abs), true, `Screenshot must exist: ${name}`);
+    const buf = fs.readFileSync(abs);
+    assert.ok(buf.length > 50000, `Screenshot must be non-trivial size: ${name}`);
+    assert.equal(buf[0], 0xff, `Screenshot must have JPEG SOI byte 0: ${name}`);
+    assert.equal(buf[1], 0xd8, `Screenshot must have JPEG SOI byte 1: ${name}`);
+  }
 });

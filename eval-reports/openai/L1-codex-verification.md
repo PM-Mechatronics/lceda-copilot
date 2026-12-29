@@ -37,3 +37,9 @@ Independently audited via read-only `lceda-pro invoke` against the live JLCEDA P
 ## 4. Cross-Model Engineering Highlight: Proactive BOM Spec Discrepancy Detection
 
 Before placing components in Stage 3, `GPT-6.3 Astra (High)` strictly followed the `LCEDA-Copilot` system-library verification rule and discovered that LCSC part `C70084` (`nSMD150-13.2V`) has a real rating of **1.5 A hold / 3 A trip** rather than the `500 mA` text label in the initial L1 benchmark specification. It paused to ask the engineer for confirmation (`retain C70084 rated 1.5 A` vs `switch to a 500 mA PPTC`), preserved cross-vendor BOM parity with Google Gemini and DeepSeek, and fed the correction back into `benchmarks/L1-usb-uart-debugger/spec.md` and `benchmarks/eval-prompts/03-l1-end-to-end-build.txt`.
+
+## 5. Live Visual Evidence (`JLCEDA Pro V4.1.140`)
+
+| Schematic (`0 Error / 0 Warning`) | 2D PCB (`126 Checks · 0 DRC`) | 3D PCB Render |
+| :---: | :---: | :---: |
+| ![OpenAI Codex Schematic 0 DRC](../../assets/demo-screenshots/openai-codex-l1-sch-0drc.jpg) | ![OpenAI Codex PCB 0 DRC](../../assets/demo-screenshots/openai-codex-l1-pcb-0drc.jpg) | ![OpenAI Codex 3D Render](../../assets/demo-screenshots/openai-codex-l1-3d.jpg) |

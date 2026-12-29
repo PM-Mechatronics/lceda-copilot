@@ -66,6 +66,16 @@
 | BOM 物料清单 | `1,970 B`（UTF-16LE TSV，10 列 11 种物料）+ `.xlsx` | [L1_USB_UART_DBG_BOM.csv](./benchmarks/L1-usb-uart-debugger/outputs/L1_USB_UART_DBG_BOM.csv) |
 | SMT 贴片坐标（CPL） | `7,970 B`（UTF-16LE TSV，18 列 19 颗器件）+ `.xlsx` | [L1_USB_UART_DBG_CPL.csv](./benchmarks/L1-usb-uart-debugger/outputs/L1_USB_UART_DBG_CPL.csv) |
 
+### 三大全球模型厂商 L1 同题实测视觉对比（均实现双 0 DRC + 3D 渲染验证）
+
+> 以下 9 张截图均为嘉立创EDA专业版 `V4.1.140` 真实运行画面（100% 原创 `36 mm × 20 mm` L1 基准板），三家厂商均在 `LCEDA-Copilot` 技能与工具链驱动下独立完成 **原理图 0 错误 / 0 警告** + **PCB 126 项全检 0 违规 / 0 飞线** + **J1 Type-C 100% 朝外**：
+
+| 模型厂商 / 实测工程 | 原理图（`致命 0 / 错误 0 / 警告 0`） | 2D PCB（`DRC 126项 0 违规 / 0 飞线`） | 3D 渲染预览 |
+| :--- | :---: | :---: | :---: |
+| **Google (Gemini)**<br/>`L1_USB_UART_DBG`<br/>[查看实测报告](./eval-reports/google-gemini/L1-usb-uart-debugger-verification.md) | ![Gemini Schematic 0 DRC](./assets/demo-screenshots/google-gemini-l1-sch-0drc.jpg) | ![Gemini PCB 0 DRC](./assets/demo-screenshots/google-gemini-l1-pcb-0drc.jpg) | ![Gemini 3D](./assets/demo-screenshots/google-gemini-l1-3d.jpg) |
+| **OpenAI (Codex)**<br/>`GPT-6.3 Astra (High)`<br/>`L1_CROSS_MODEL_DBG`<br/>[查看实测报告](./eval-reports/openai/L1-codex-verification.md) | ![OpenAI Codex Schematic 0 DRC](./assets/demo-screenshots/openai-codex-l1-sch-0drc.jpg) | ![OpenAI Codex PCB 0 DRC](./assets/demo-screenshots/openai-codex-l1-pcb-0drc.jpg) | ![OpenAI Codex 3D](./assets/demo-screenshots/openai-codex-l1-3d.jpg) |
+| **DeepSeek (DSH)**<br/>`DeepSeek-V4.1-Flash 1214`<br/>`L1_DEEPSEEK_DBG`<br/>[查看实测报告](./eval-reports/deepseek/L1-deepseek-harness-verification.md) | ![DeepSeek Schematic 0 DRC](./assets/demo-screenshots/deepseek-l1-sch-0drc.jpg) | ![DeepSeek PCB 0 DRC](./assets/demo-screenshots/deepseek-l1-pcb-0drc.jpg) | ![DeepSeek 3D](./assets/demo-screenshots/deepseek-l1-3d.jpg) |
+
 ## 快速上手
 
 ### 1. 环境自检与单元测试
