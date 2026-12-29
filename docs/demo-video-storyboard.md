@@ -1,5 +1,7 @@
 # LCEDA-Copilot 3 分钟参赛演示视频分镜脚本
 
+> **正式成片链接（Bilibili）**：https://www.bilibili.com/video/BV19g2TzrEi9/
+> **配套材料**：[逐秒卡点配音逐字稿](./demo-voiceover-script.md) · [SRT 时间轴字幕](./LCEDA-Copilot_demo_subtitles.srt)
 > **合规要求**：全程仅展示 **100% 原创基准工程**（`L1_USB_UART_DBG` / `L2` / `L3`）、代码仓库与嘉立创EDA专业版实时画面，不出现任何第三方商业硬件品牌照片或标识。
 > **推荐分辨率**：`1920 × 1080` @ `30/60fps`，录屏软件推荐 OBS Studio，左半屏终端/IDE、右半屏嘉立创EDA专业版实时联动。
 

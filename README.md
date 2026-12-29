@@ -5,8 +5,9 @@
 <p align="center">
   <strong>中文文档</strong> ·
   <a href="./README_EN.md">English</a> ·
+  <a href="https://www.bilibili.com/video/BV19g2TzrEi9/">3 分钟实测演示视频 (Bilibili)</a> ·
   <a href="./eval-reports/summary-matrix.md">多模型实测矩阵</a> ·
-  <a href="./docs/demo-video-storyboard.md">3 分钟演示分镜脚本</a>
+  <a href="./docs/demo-video-storyboard.md">演示分镜与逐字稿</a>
 </p>
 
 # LCEDA-Copilot
@@ -112,8 +113,9 @@ npm run eval:matrix
 
 ## 参赛演示与复现材料
 
+- **3 分钟实测演示视频（Bilibili）**：https://www.bilibili.com/video/BV19g2TzrEi9/
 - 多模型兼容性汇总矩阵：[eval-reports/summary-matrix.md](./eval-reports/summary-matrix.md)
-- 3 分钟演示视频分镜脚本：[docs/demo-video-storyboard.md](./docs/demo-video-storyboard.md)
+- 演示分镜、卡点逐字稿与字幕：[docs/demo-video-storyboard.md](./docs/demo-video-storyboard.md) · [docs/demo-voiceover-script.md](./docs/demo-voiceover-script.md) · [docs/LCEDA-Copilot_demo_subtitles.srt](./docs/LCEDA-Copilot_demo_subtitles.srt)
 
 ## 开源许可
 

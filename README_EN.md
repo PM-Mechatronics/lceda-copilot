@@ -5,8 +5,9 @@
 <p align="center">
   <a href="./README.md">中文文档</a> ·
   <strong>English</strong> ·
+  <a href="https://www.bilibili.com/video/BV19g2TzrEi9/">3-Min Demo Video (Bilibili)</a> ·
   <a href="./eval-reports/summary-matrix.md">Multi-Vendor Eval Matrix</a> ·
-  <a href="./docs/demo-video-storyboard.md">3-Min Demo Storyboard</a>
+  <a href="./docs/demo-video-storyboard.md">Storyboard & Script</a>
 </p>
 
 # LCEDA-Copilot
@@ -76,6 +77,12 @@ npm run eval:openai:audit
 npm run eval:deepseek:audit
 npm run eval:matrix
 ```
+
+## Demo Video & Reproducibility
+
+- **3-Minute Live Demo Video (Bilibili)**: https://www.bilibili.com/video/BV19g2TzrEi9/
+- Multi-Vendor Evaluation Matrix: [`eval-reports/summary-matrix.md`](./eval-reports/summary-matrix.md)
+- Storyboard, Synced Voiceover Script & Subtitles: [`docs/demo-video-storyboard.md`](./docs/demo-video-storyboard.md) · [`docs/demo-voiceover-script.md`](./docs/demo-voiceover-script.md) · [`docs/LCEDA-Copilot_demo_subtitles.srt`](./docs/LCEDA-Copilot_demo_subtitles.srt)
 
 ## License
 
